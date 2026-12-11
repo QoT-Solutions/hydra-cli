@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="com.acme.LoginTest" time="3.2" tests="5" errors="1" skipped="1" failures="1" timestamp="2026-10-23T08:00:00">
+  <properties>
+    <property name="java.version" value="21"/>
+  </properties>
+  <testcase name="logsInWithValidPassword" classname="com.acme.LoginTest" time="1.250">
+    <properties>
+      <property name="hydra" value="TC-12"/>
+    </properties>
+  </testcase>
+  <testcase name="rejectsWrongPassword" classname="com.acme.LoginTest" time="0.5">
+    <failure message="expected: &lt;401&gt; but was: &lt;200&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;401&gt; but was: &lt;200&gt;
+	at com.acme.LoginTest.rejectsWrongPassword(LoginTest.java:42)</failure>
+    <rerunFailure message="still 200" type="org.opentest4j.AssertionFailedError">
+      <stackTrace>org.opentest4j.AssertionFailedError: still 200</stackTrace>
+    </rerunFailure>
+  </testcase>
+  <testcase name="loadsDashboard" classname="com.acme.LoginTest" time="1,234.5">
+    <flakyFailure message="Timeout waiting for #dashboard" type="org.openqa.selenium.TimeoutException">
+      <stackTrace>org.openqa.selenium.TimeoutException: Timeout waiting for #dashboard</stackTrace>
+      <system-out>retrying</system-out>
+    </flakyFailure>
+  </testcase>
+  <testcase name="connectsToDb" classname="com.acme.LoginTest" time="0.1">
+    <error message="Connection refused password=hunter2" type="java.net.ConnectException">java.net.ConnectException: Connection refused
+	at jdbc:postgresql://admin:s3cret@db:5432/app</error>
+  </testcase>
+  <testcase name="exportsCsv" classname="com.acme.LoginTest" time="0">
+    <skipped message="disabled until issue 7000"/>
+  </testcase>
+  <system-out>log output</system-out>
+</testsuite>

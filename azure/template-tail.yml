@@ -1,0 +1,17 @@
+      HYDRA_RESULTS_JS
+      args=()
+      if [ "${HYDRA_DRY_RUN:-false}" = "true" ]; then args+=(--dry-run); fi
+      node "$cli" "${args[@]+"${args[@]}"}"
+    displayName: Upload test results to HYDRA
+    condition: ${{ parameters.condition }}
+    env:
+      HYDRA_URL: ${{ parameters.hydraUrl }}
+      HYDRA_CI_TOKEN: $(${{ parameters.tokenVariable }})
+      HYDRA_FILES: ${{ parameters.files }}
+      HYDRA_FORMAT: ${{ parameters.format }}
+      HYDRA_RUN_NAME: ${{ parameters.runName }}
+      HYDRA_ENVIRONMENT: ${{ parameters.environment }}
+      HYDRA_TIMEZONE: ${{ parameters.timezone }}
+      HYDRA_WAIT: ${{ lower(parameters.wait) }}
+      HYDRA_FAIL_ON_ERROR: ${{ lower(parameters.failOnError) }}
+      HYDRA_DRY_RUN: ${{ lower(parameters.dryRun) }}

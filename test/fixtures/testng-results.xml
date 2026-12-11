@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="2" failed="1" skipped="2">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-07T08:40:00 SAST" name="Regression" finished-at="2026-12-07T08:40:20 SAST" duration-ms="20000">
+    <groups>
+      <group name="smoke">
+        <method signature="LoginTest.logsIn()[pri:0, instance:com.acme.LoginTest@6d4b1c02]" name="logsIn" class="com.acme.LoginTest"/>
+      </group>
+      <group name="payments">
+        <method signature="PaymentTest.paysByCard(java.lang.String)[pri:0, instance:com.acme.PaymentTest@1]" name="paysByCard" class="com.acme.PaymentTest"/>
+      </group>
+    </groups>
+    <test started-at="2026-12-07T08:40:00 SAST" name="Login tests" finished-at="2026-12-07T08:40:10 SAST" duration-ms="10000">
+      <class name="com.acme.LoginTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:com.acme.LoginTest@6d4b1c02]" name="setUp" duration-ms="5" started-at="2026-12-07T08:40:00 SAST" finished-at="2026-12-07T08:40:00 SAST" status="PASS">
+          <reporter-output></reporter-output>
+        </test-method>
+        <test-method signature="logsIn()[pri:0, instance:com.acme.LoginTest@6d4b1c02]" name="logsIn" duration-ms="1250" started-at="2026-12-07T08:40:01 SAST" description="hydra:NW-SHOP-TC-1" finished-at="2026-12-07T08:40:02 SAST" status="PASS">
+          <reporter-output></reporter-output>
+        </test-method>
+        <test-method signature="rejectsWrongPassword()[pri:0, instance:com.acme.LoginTest@6d4b1c02]" name="rejectsWrongPassword" duration-ms="830" started-at="2026-12-07T08:40:03 SAST" finished-at="2026-12-07T08:40:04 SAST" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[expected [401] but found [200]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: expected [401] but found [200]
+	at org.testng.Assert.fail(Assert.java:110)
+	at com.acme.LoginTest.rejectsWrongPassword(LoginTest.java:42)]]>
+            </full-stacktrace>
+          </exception>
+          <reporter-output></reporter-output>
+        </test-method>
+      </class>
+    </test>
+    <test started-at="2026-12-07T08:40:10 SAST" name="Payment tests" finished-at="2026-12-07T08:40:20 SAST" duration-ms="10000">
+      <class name="com.acme.PaymentTest">
+        <test-method signature="paysByCard(java.lang.String)[pri:0, instance:com.acme.PaymentTest@1]" name="paysByCard" duration-ms="2100" started-at="2026-12-07T08:40:11 SAST" finished-at="2026-12-07T08:40:13 SAST" status="SKIP" retried="true" data-provider="cards">
+          <params>
+            <param index="0">
+              <value><![CDATA[visa]]></value>
+            </param>
+          </params>
+          <exception class="java.net.SocketTimeoutException">
+            <message><![CDATA[Read timed out]]></message>
+            <full-stacktrace><![CDATA[java.net.SocketTimeoutException: Read timed out
+	at com.acme.PaymentTest.paysByCard(PaymentTest.java:30)]]></full-stacktrace>
+          </exception>
+        </test-method>
+        <test-method signature="paysByCard(java.lang.String)[pri:0, instance:com.acme.PaymentTest@1]" name="paysByCard" duration-ms="1900" started-at="2026-12-07T08:40:14 SAST" finished-at="2026-12-07T08:40:16 SAST" status="PASS" data-provider="cards">
+          <params>
+            <param index="0">
+              <value><![CDATA[visa]]></value>
+            </param>
+          </params>
+        </test-method>
+        <test-method signature="refunds()[pri:0, instance:com.acme.PaymentTest@1]" name="refunds" duration-ms="0" started-at="2026-12-07T08:40:17 SAST" finished-at="2026-12-07T08:40:17 SAST" status="SKIP">
+          <exception class="org.testng.SkipException">
+            <message><![CDATA[Refund sandbox not configured]]></message>
+          </exception>
+        </test-method>
+      </class>
+    </test>
+  </suite>
+</testng-results>

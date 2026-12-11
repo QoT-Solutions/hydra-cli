@@ -1,0 +1,24 @@
+{
+  "reportFormat": "CTRF",
+  "specVersion": "0.0.0",
+  "results": {
+    "tool": { "name": "jest", "version": "29.7.0" },
+    "summary": { "tests": 5, "passed": 2, "failed": 1, "pending": 0, "skipped": 1, "other": 1, "start": 1796630400000, "stop": 1796630410000 },
+    "tests": [
+      { "name": "adds two numbers", "status": "passed", "duration": 12, "start": 1796630400100, "stop": 1796630400112,
+        "suite": "math > add", "filePath": "src/math.test.ts", "tags": ["@unit", "hydra:NW-SHOP-TC-20"], "id": "c3f1-add", "type": "unit" },
+      { "name": "divides by zero", "status": "failed", "duration": 30, "start": 1796630400200,
+        "suite": ["math", "divide"], "filePath": "src/math.test.ts",
+        "message": "Expected: Infinity\nReceived: NaN",
+        "trace": "Error: expect(received).toBe(expected)\n    at Object.<anonymous> (src/math.test.ts:18:21)",
+        "rawStatus": "failed", "retries": 1, "flaky": false,
+        "attachments": [{ "name": "diff", "contentType": "text/plain", "path": "artifacts/divide.diff" }] },
+      { "name": "rounds money", "status": "passed", "duration": 15, "suite": "money", "filePath": "src/money.test.ts",
+        "retries": 2, "flaky": true, "id": "c3f1-round" },
+      { "name": "formats dates", "status": "passed", "duration": 9, "suite": "dates", "filePath": "src/dates.test.ts", "flaky": true, "retries": 1,
+        "retryAttempts": [ { "attempt": 1, "status": "failed", "duration": 11, "message": "timezone was UTC", "trace": "Error: timezone was UTC\n    at src/dates.test.ts:9:3" } ] },
+      { "name": "uploads a file", "status": "skipped", "suite": "upload", "filePath": "src/upload.test.ts", "message": "skipped on CI" },
+      { "name": "measures memory", "status": "other", "rawStatus": "todo", "suite": "perf" }
+    ]
+  }
+}

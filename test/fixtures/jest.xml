@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="3" failures="1" errors="0" time="2.1">
+  <testsuite name="src/cart.test.ts" errors="0" failures="1" skipped="0" timestamp="2026-10-23T06:00:00" time="2.0" tests="3">
+    <testcase classname="Cart adds an item [hydra:4567]" name="Cart adds an item [hydra:4567]" time="0.01">
+    </testcase>
+    <testcase classname="Cart removes an item" name="Cart removes an item" time="0.02">
+      <failure>Error: expect(received).toBe(expected)
+    at Object.&lt;anonymous&gt; (src/cart.test.ts:20:5)</failure>
+    </testcase>
+    <testcase classname="Cart removes an item" name="Cart removes an item" time="0.02">
+    </testcase>
+  </testsuite>
+</testsuites>

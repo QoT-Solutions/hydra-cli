@@ -1,0 +1,169 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/shop/playwright.config.ts",
+    "rootDir": "/home/runner/work/shop/tests",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalTimeout": 0,
+    "metadata": { "actualWorkers": 2 },
+    "projects": [
+      { "id": "chromium", "name": "chromium", "retries": 1, "testDir": "/home/runner/work/shop/tests", "timeout": 30000 },
+      { "id": "firefox", "name": "firefox", "retries": 1, "testDir": "/home/runner/work/shop/tests", "timeout": 30000 }
+    ],
+    "version": "1.49.1",
+    "workers": 2
+  },
+  "suites": [
+    {
+      "title": "checkout.spec.ts",
+      "file": "checkout.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shows the empty cart",
+          "ok": true,
+          "tags": ["smoke"],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                { "workerIndex": 0, "parallelIndex": 0, "status": "passed", "duration": 812, "errors": [], "stdout": [], "stderr": [], "retry": 0, "startTime": "2026-12-07T08:00:01.120Z", "attachments": [] }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9a1f3c-empty-cart",
+          "file": "checkout.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "Payment",
+          "file": "checkout.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pays by card",
+              "ok": true,
+              "tags": ["regression", "hydra:NW-SHOP-TC-7"],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [{ "type": "issue", "description": "https://example.test/issues/42" }],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1, "parallelIndex": 1, "status": "failed", "duration": 30012, "retry": 0,
+                      "startTime": "2026-12-07T08:00:02.000Z",
+                      "error": {
+                        "message": "\u001b[31mError: expect(locator).toBeVisible() failed\u001b[39m\n\nLocator: getByRole('button', { name: 'Pay' })\nExpected: visible",
+                        "stack": "Error: expect(locator).toBeVisible() failed\n    at /home/runner/work/shop/tests/checkout.spec.ts:14:42"
+                      },
+                      "errors": [{ "message": "Error: expect(locator).toBeVisible() failed" }],
+                      "stdout": [], "stderr": [],
+                      "attachments": [
+                        { "name": "screenshot", "contentType": "image/png", "path": "/home/runner/work/shop/test-results/checkout-Payment-pays-by-card-chromium/test-failed-1.png" },
+                        { "name": "trace", "contentType": "application/zip", "path": "/home/runner/work/shop/test-results/checkout-Payment-pays-by-card-chromium/trace.zip" }
+                      ]
+                    },
+                    {
+                      "workerIndex": 2, "parallelIndex": 1, "status": "passed", "duration": 2310, "retry": 1,
+                      "startTime": "2026-12-07T08:00:33.000Z", "errors": [], "stdout": [], "stderr": [],
+                      "attachments": [{ "name": "note", "contentType": "text/plain", "body": "cmV0cmllZCBvbmNl" }]
+                    }
+                  ],
+                  "status": "flaky"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    { "workerIndex": 3, "parallelIndex": 0, "status": "timedOut", "duration": 30000, "retry": 0, "startTime": "2026-12-07T08:00:02.500Z",
+                      "error": { "message": "Test timeout of 30000ms exceeded." }, "errors": [], "stdout": [], "stderr": [], "attachments": [] },
+                    { "workerIndex": 4, "parallelIndex": 0, "status": "timedOut", "duration": 30000, "retry": 1, "startTime": "2026-12-07T08:01:02.500Z",
+                      "error": { "message": "Test timeout of 30000ms exceeded." }, "errors": [], "stdout": [], "stderr": [], "attachments": [] }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9a1f3c-pays-by-card",
+              "file": "checkout.spec.ts",
+              "line": 12,
+              "column": 7
+            },
+            {
+              "title": "refuses an expired card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [{ "type": "fail", "description": "known bug issue 9001" }],
+                  "expectedStatus": "failed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    { "workerIndex": 0, "parallelIndex": 0, "status": "failed", "duration": 640, "retry": 0, "startTime": "2026-12-07T08:00:04.000Z",
+                      "error": { "message": "Error: expected Declined" }, "errors": [], "stdout": [], "stderr": [], "attachments": [] }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9a1f3c-expired",
+              "file": "checkout.spec.ts",
+              "line": 20,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "vouchers",
+              "file": "checkout.spec.ts",
+              "line": 25,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "applies a voucher",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [{ "type": "skip", "description": "voucher service down" }, { "type": "hydra", "description": "NW-SHOP-TC-9" }],
+                      "expectedStatus": "skipped",
+                      "projectId": "chromium",
+                      "projectName": "chromium",
+                      "results": [
+                        { "workerIndex": -1, "parallelIndex": -1, "status": "skipped", "duration": 0, "retry": 0, "startTime": "2026-12-07T08:00:05.000Z", "errors": [], "stdout": [], "stderr": [], "attachments": [] }
+                      ],
+                      "status": "skipped"
+                    }
+                  ],
+                  "id": "9a1f3c-voucher",
+                  "file": "checkout.spec.ts",
+                  "line": 27,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": { "startTime": "2026-12-07T08:00:00.000Z", "duration": 92000.5, "expected": 2, "skipped": 1, "unexpected": 1, "flaky": 1 }
+}

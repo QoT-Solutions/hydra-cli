@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 6.1.1 (Python 3.11.4 on linux)" generated="20261207 08:20:00.000" rpa="false" schemaversion="4">
+<suite id="s1" name="Tests" source="/home/runner/work/shop/tests">
+<suite id="s1-s1" name="Login" source="/home/runner/work/shop/tests/login.robot">
+<kw name="Open Browser To Login Page" type="SETUP">
+<status status="PASS" starttime="20261207 08:20:00.100" endtime="20261207 08:20:01.000"/>
+</kw>
+<test id="s1-s1-t1" name="Valid Login" line="12">
+<kw name="Input Username" library="LoginKeywords">
+<arg>ada</arg>
+<status status="PASS" starttime="20261207 08:20:01.010" endtime="20261207 08:20:01.300"/>
+</kw>
+<doc>Signs in. hydra:NW-SHOP-TC-1</doc>
+<tag>smoke</tag>
+<tag>login</tag>
+<status status="PASS" starttime="20261207 08:20:01.000" endtime="20261207 08:20:02.500"/>
+</test>
+<test id="s1-s1-t2" name="Invalid Password" line="20">
+<kw name="Submit Credentials" library="LoginKeywords">
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>id=welcome</arg>
+<msg timestamp="20261207 08:20:08.000" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg timestamp="20261207 08:20:08.001" level="FAIL">Element 'id=welcome' not visible after 5 seconds.</msg>
+<status status="FAIL" starttime="20261207 08:20:03.000" endtime="20261207 08:20:08.001"/>
+</kw>
+<status status="FAIL" starttime="20261207 08:20:02.600" endtime="20261207 08:20:08.002"/>
+</kw>
+<tag>regression</tag>
+<status status="FAIL" starttime="20261207 08:20:02.500" endtime="20261207 08:20:08.100">Element 'id=welcome' not visible after 5 seconds.</status>
+</test>
+<test id="s1-s1-t3" name="Remember Me" line="28">
+<tag>wip</tag>
+<status status="SKIP" starttime="20261207 08:20:08.200" endtime="20261207 08:20:08.200">Skipped with --skip wip.</status>
+</test>
+<status status="FAIL" starttime="20261207 08:20:00.050" endtime="20261207 08:20:08.300"/>
+</suite>
+<status status="FAIL" starttime="20261207 08:20:00.000" endtime="20261207 08:20:08.400"/>
+</suite>
+<statistics>
+<total><stat pass="1" fail="1" skip="1">All Tests</stat></total>
+</statistics>
+<errors/>
+</robot>

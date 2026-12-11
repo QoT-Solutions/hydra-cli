@@ -1,0 +1,28 @@
+{
+  "name": "hydra-results",
+  "version": "1.0.0",
+  "description": "Send test result files from any CI to HYDRA (JUnit, xUnit, NUnit, TRX, Robot, TestNG, Playwright, Cucumber, CTRF)",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "hydra-results": "hydra-results.js"
+  },
+  "files": [
+    "hydra-results.js",
+    "action.yml",
+    "azure/hydra-results.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/hydra-results.test.js",
+    "build:azure": "node build-azure-template.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/QoT-Solutions/hydra-cli.git"
+  }
+}

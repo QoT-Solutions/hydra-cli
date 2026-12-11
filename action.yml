@@ -1,0 +1,84 @@
+# HYDRA test results upload: GitHub Actions composite action around the hydra-results CLI.
+# Use it from the public repository:
+#   uses: QoT-Solutions/hydra-cli@v1
+# Usage and inputs: README.md.
+name: HYDRA test results upload
+description: Send JUnit, xUnit, NUnit, TRX, Robot, TestNG, Playwright JSON, Cucumber JSON or CTRF results to HYDRA. Fails soft by default.
+inputs:
+  url:
+    description: HYDRA address, e.g. https://hydra.example.com
+    required: true
+  token:
+    description: The project's HYDRA CI token (store it as a secret, e.g. secrets.HYDRA_CI_TOKEN)
+    required: true
+  files:
+    description: Result files, paths or globs separated by spaces or new lines (e.g. "**/TEST-*.xml playwright-report/results.json")
+    required: true
+  format:
+    description: auto (default, detected per file), junit, xunit, nunit, trx, playwright, cucumber, ctrf, robot or testng
+    required: false
+    default: auto
+  run-name:
+    description: Name of the run in HYDRA (default - workflow name and run number)
+    required: false
+    default: ""
+  environment:
+    description: Environment the tests ran against (e.g. staging); flaky statistics compare runs per environment
+    required: false
+    default: ""
+  timezone:
+    description: IANA time zone of timestamps in the files that carry no offset (default UTC)
+    required: false
+    default: ""
+  wait:
+    description: "true = wait until HYDRA has processed the results and print the totals"
+    required: false
+    default: "false"
+  fail-on-error:
+    description: "true = fail the step when the upload fails (default false - warn only)"
+    required: false
+    default: "false"
+  dry-run:
+    description: "true = list the files and their detected formats, send nothing"
+    required: false
+    default: "false"
+  idempotency-key:
+    description: "Optional key, one per run attempt: the same key with the same files is ignored as a repeat, with other files refused (409); more than 20 files are sent as <key>-b1, <key>-b2, ..."
+    required: false
+    default: ""
+  node-version:
+    description: Node version to install for the CLI ("" = use the runner's node, which must be 20 or later)
+    required: false
+    default: "20"
+outputs:
+  run-id:
+    description: The HYDRA run id of the (last) upload
+    value: ${{ steps.upload.outputs.run-id }}
+  status:
+    description: QUEUED, PROCESSING, COMPLETED or FAILED
+    value: ${{ steps.upload.outputs.status }}
+runs:
+  using: composite
+  steps:
+    - if: inputs.node-version != ''
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - id: upload
+      shell: bash
+      env:
+        HYDRA_URL: ${{ inputs.url }}
+        HYDRA_CI_TOKEN: ${{ inputs.token }}
+        HYDRA_FILES: ${{ inputs.files }}
+        HYDRA_FORMAT: ${{ inputs.format }}
+        HYDRA_RUN_NAME: ${{ inputs.run-name }}
+        HYDRA_ENVIRONMENT: ${{ inputs.environment }}
+        HYDRA_TIMEZONE: ${{ inputs.timezone }}
+        HYDRA_WAIT: ${{ inputs.wait }}
+        HYDRA_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+        HYDRA_IDEMPOTENCY_KEY: ${{ inputs.idempotency-key }}
+        HYDRA_DRY_RUN: ${{ inputs.dry-run }}
+      run: |
+        args=()
+        if [ "${HYDRA_DRY_RUN}" = "true" ]; then args+=(--dry-run); fi
+        node "${GITHUB_ACTION_PATH}/hydra-results.js" "${args[@]+"${args[@]}"}"

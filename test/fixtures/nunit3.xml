@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<test-run id="0" testcasecount="4" result="Failed" total="4" passed="1" failed="2" skipped="1" start-time="2026-10-23 06:00:00Z" end-time="2026-10-23 06:00:05Z" duration="5.0">
+  <test-suite type="Assembly" name="Acme.Tests.dll" fullname="C:/build/Acme.Tests.dll">
+    <test-suite type="TestSuite" name="Acme" fullname="Acme">
+      <test-suite type="TestFixture" name="OrderTests" fullname="Acme.OrderTests" classname="Acme.OrderTests">
+        <test-suite type="ParameterizedMethod" name="Totals" fullname="Acme.OrderTests.Totals">
+          <test-case id="1001" name="Totals(1,2)" fullname="Acme.OrderTests.Totals(1,2)" methodname="Totals" classname="Acme.OrderTests" result="Passed" start-time="2026-10-23 06:00:01Z" end-time="2026-10-23 06:00:01Z" duration="0.012">
+            <properties><property name="Category" value="hydra:TC-30"/></properties>
+          </test-case>
+        </test-suite>
+        <test-case id="1002" name="Ships" fullname="Acme.OrderTests.Ships" methodname="Ships" classname="Acme.OrderTests" result="Failed" label="Error" start-time="2026-10-23 06:00:02Z" end-time="2026-10-23 06:00:03Z" duration="1.0">
+          <failure><message><![CDATA[System.NullReferenceException : Object reference not set]]></message><stack-trace><![CDATA[at Acme.OrderTests.Ships()]]></stack-trace></failure>
+        </test-case>
+        <test-case id="1003" name="Refunds" fullname="Acme.OrderTests.Refunds" methodname="Refunds" classname="Acme.OrderTests" result="Failed" start-time="2026-10-23 06:00:03Z" end-time="2026-10-23 06:00:04Z" duration="1.0">
+          <failure><message><![CDATA[Expected 10 but was 9]]></message></failure>
+        </test-case>
+        <test-case id="1004" name="Archives" fullname="Acme.OrderTests.Archives" methodname="Archives" classname="Acme.OrderTests" result="Skipped" label="Ignored">
+          <reason><message><![CDATA[Not ready]]></message></reason>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

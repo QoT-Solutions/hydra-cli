@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="10/23/2026 08:00:00">
+  <assembly name="C:\build\Acme.Tests.dll" run-date="2026-10-23" run-time="08:00:00" total="3" passed="1" failed="1" skipped="1" time="0.5">
+    <collection name="Test collection for Acme.Tests.CartTests" total="3" passed="1" failed="1" skipped="1" time="0.5">
+      <test name="Acme.Tests.CartTests.AddsItem(quantity: 2)" type="Acme.Tests.CartTests" method="AddsItem" time="0.1" result="Pass">
+        <traits><trait name="hydra" value="TC-21"/><trait name="Category" value="smoke"/></traits>
+      </test>
+      <test name="Acme.Tests.CartTests.RemovesItem" type="Acme.Tests.CartTests" method="RemovesItem" time="0.2" result="Fail">
+        <failure exception-type="Xunit.Sdk.EqualException"><message><![CDATA[Assert.Equal() Failure
+Expected: 1
+Actual:   2]]></message><stack-trace><![CDATA[   at Acme.Tests.CartTests.RemovesItem() in CartTests.cs:line 30]]></stack-trace></failure>
+      </test>
+      <test name="Acme.Tests.CartTests.Checkout" type="Acme.Tests.CartTests" method="Checkout" time="0" result="Skip"><reason><![CDATA[Payment sandbox down]]></reason></test>
+    </collection>
+  </assembly>
+</assemblies>

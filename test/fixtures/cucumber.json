@@ -1,0 +1,105 @@
+[
+  {
+    "uri": "features/login.feature",
+    "id": "login",
+    "keyword": "Feature",
+    "name": "Login",
+    "description": "  Members sign in to the shop",
+    "line": 2,
+    "tags": [{ "name": "@auth", "line": 1 }],
+    "elements": [
+      {
+        "keyword": "Background",
+        "type": "background",
+        "name": "",
+        "line": 4,
+        "steps": [
+          { "keyword": "Given ", "name": "the shop is open", "line": 5, "match": { "location": "steps.LoginSteps.shopOpen()" }, "result": { "status": "passed", "duration": 1500000 } }
+        ]
+      },
+      {
+        "id": "login;signs-in-with-a-valid-password",
+        "keyword": "Scenario",
+        "type": "scenario",
+        "name": "Signs in with a valid password",
+        "line": 8,
+        "start_timestamp": "2026-12-07T08:10:00.000Z",
+        "tags": [{ "name": "@smoke", "line": 7 }, { "name": "@hydra:NW-SHOP-TC-1", "line": 7 }],
+        "before": [{ "match": { "location": "hooks.Browser.open()" }, "result": { "status": "passed", "duration": 250000000 } }],
+        "steps": [
+          { "keyword": "When ", "name": "I sign in as \"ada\"", "line": 9, "result": { "status": "passed", "duration": 800000000 } },
+          { "keyword": "Then ", "name": "I see my orders", "line": 10, "result": { "status": "passed", "duration": 120000000 },
+            "embeddings": [{ "mime_type": "image/png", "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "name": "orders" }] }
+        ],
+        "after": [{ "match": { "location": "hooks.Browser.close()" }, "result": { "status": "passed", "duration": 50000000 } }]
+      },
+      {
+        "keyword": "Background",
+        "type": "background",
+        "name": "",
+        "line": 4,
+        "steps": [
+          { "keyword": "Given ", "name": "the shop is open", "line": 5, "result": { "status": "passed", "duration": 1000000 } }
+        ]
+      },
+      {
+        "id": "login;refuses-a-wrong-password",
+        "keyword": "Scenario",
+        "type": "scenario",
+        "name": "Refuses a wrong password",
+        "line": 13,
+        "tags": [],
+        "steps": [
+          { "keyword": "When ", "name": "I sign in with a wrong password", "line": 14, "result": { "status": "passed", "duration": 600000000 } },
+          { "keyword": "Then ", "name": "I see \"Wrong password\"", "line": 15,
+            "result": { "status": "failed", "duration": 5000000000, "error_message": "org.opentest4j.AssertionFailedError: expected: <Wrong password> but was: <Welcome back>\n\tat steps.LoginSteps.seeMessage(LoginSteps.java:41)\n\tat ✽.I see \"Wrong password\"(file:///features/login.feature:15)" } },
+          { "keyword": "And ", "name": "I stay on the sign-in page", "line": 16, "result": { "status": "skipped" } }
+        ]
+      }
+    ]
+  },
+  {
+    "uri": "features/cart.feature",
+    "id": "cart",
+    "keyword": "Feature",
+    "name": "Cart",
+    "line": 1,
+    "elements": [
+      {
+        "id": "cart;adds-items;;2",
+        "keyword": "Scenario Outline",
+        "type": "scenario",
+        "name": "Adds items",
+        "line": 9,
+        "tags": [{ "name": "@regression" }],
+        "steps": [
+          { "keyword": "When ", "name": "I add 1 items", "line": 5, "result": { "status": "passed", "duration": 100000000 } },
+          { "keyword": "Then ", "name": "the cart shows 1", "line": 6, "result": { "status": "passed", "duration": 100000000 } }
+        ]
+      },
+      {
+        "id": "cart;adds-items;;3",
+        "keyword": "Scenario Outline",
+        "type": "scenario",
+        "name": "Adds items",
+        "line": 10,
+        "tags": [{ "name": "@regression" }],
+        "steps": [
+          { "keyword": "When ", "name": "I add 99 items", "line": 5, "result": { "status": "passed", "duration": 100000000 } },
+          { "keyword": "Then ", "name": "the cart shows 99", "line": 6, "result": { "status": "undefined" } }
+        ]
+      },
+      {
+        "id": "cart;checks-out-later",
+        "keyword": "Scenario",
+        "type": "scenario",
+        "name": "Checks out later",
+        "line": 13,
+        "steps": [
+          { "keyword": "Given ", "name": "a saved cart", "line": 14, "result": { "status": "pending", "error_message": "TODO: implement me" } },
+          { "keyword": "Then ", "name": "it is kept for 30 days", "line": 15, "result": { "status": "skipped" } }
+        ]
+      }
+    ]
+  }
+]
